@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site content (company, services, testimonials) lives in src/lib/site.ts; why: one place to swap placeholder brand data.
+- Form schemas in src/lib/forms.ts are shared by client and server functions (src/lib/forms.functions.ts); why: identical validation on both sides.
+- quote_requests/contact_messages have RLS on with no public policies; writes go through server functions using the admin client; why: visitors never get direct table access.
+- Above-the-fold content must not use the Reveal scroll animation; why: it stays invisible until JS runs.
